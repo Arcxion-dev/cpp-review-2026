@@ -1,0 +1,11 @@
+﻿58. 11/26 다형성 - Animal** 동적 배열 / 소멸 순서의 함정  (자세한 설명: 시험 주의사항 개선본 26장, 메모리 구조 그리기 20번)
+모두 Xtring.h / Xtring.cpp (11/19 판) 와 같이 빌드, 시험 설정 (cl /O2 /W4 /std:c++latest) 으로 실행 확인.
+
+수업원본_1259_소스.cpp            11/26 12:59:05 최종 수업 코드. delete 없음 (누수), ~Animal 이 virtual 아님
+모범답안_소스.cpp                 virtual ~Animal() + int age{} + delete animals[i] + delete[] animals.  금칙어 검사 통과
+실험_virtual소멸자_없음_함정.cpp  delete 부모포인터 → ~Animal 만 불림, Dog 의 "진돗개" 소멸 안 됨 (누수)
+실험_virtual소멸자_있음.cpp       ~Dog 몸체 → "진돗개" 소멸 → ~Animal 몸체 → "코코" 소멸 → 객체 반환
+실험_STACK객체_소멸순서.cpp       STACK 객체는 virtual 없어도 ~Bird → ~Animal → ~Dog → ~Animal (나중 것부터)
+실험_newDog_vs_newDog괄호.cpp     new Dog → age 쓰레기 (0x41414141), new Dog() → 0
+
+※ 실험 파일의 *(void**)animals[i] (vptr 값 출력), 관찰 = true 는 확인용. 시험 답안에 쓰지 말 것.
