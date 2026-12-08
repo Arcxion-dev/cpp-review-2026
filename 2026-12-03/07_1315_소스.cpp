@@ -1,0 +1,55 @@
+﻿
+/*
+------------------------------------------
+2026. 2 화 34목34		화34  (11주 1일)
+------------------------------------------
+
+Template - std:: array<int,10>; unique_ptr<int>;
+------------------------------------------
+*/
+
+#include<iostream>
+
+#include<algorithm>
+#include<random>
+#include<chrono>
+
+#include "save.h"
+#include "Xtring.h"
+
+extern bool 관찰;
+using namespace std;
+
+//템플릿 코드가 왜 좋은가
+default_random_engine dre;
+uniform_int_distribution uid;
+int num[4'0000'0000];
+
+int asc(const void* a, const void* b) {
+	return *(int*)a - *(int*)b;
+}
+
+int main()
+{
+	cout << "랜덤값 세팅중";
+	for (int i = 0; i < 4'0000'0000; ++i) {
+		num[i] = uid(dre);
+	}
+
+	cout << endl;
+
+	cout << "qsort 시작";
+	auto start = std::chrono::high_resolution_clock::now();
+
+	qsort(num, 4'0000'0000, 4, asc);
+	auto stop = std::chrono::high_resolution_clock::now();
+
+	cout << endl;
+	cout << "정렬에 걸린 시간 - " << stop - start << endl;
+
+	save("소스.cpp");
+
+}
+
+
+
