@@ -43,7 +43,7 @@
 | [11-26 (목)](2026-11-26) | 다형성 – 부모 포인터 배열, 동적 바인딩 | `Animal* animals[5]` 에 Dog/Bird 섞어 넣고 `animals[i]->move()` (단일 명령, 여러 행동) → **[문제] 몇 마리 입력받아 `Animal** animals = new Animal*[num];` + 주사위 홀수 Dog / 짝수 Bird** (`uniform_int_distribution{ 1,2 }`). 소멸 순서 실험 (virtual 소멸자 유무) 은 `시험대비_버그수정/58_다형성_Animal동적배열_소멸순서` |
 | [12-01 (화)](2026-12-01) | 다형성 – virtual 소멸자, 메모리 반환 | 기말 예고 (전체 동물 나이순 정렬 등), `~Animal()` → `virtual ~Animal()`, **[문제] 몇 마리 입력 → 홀수 Dog / 짝수 Bird `new` + `animals[i]->move()`**, `delete animals[i]` + `delete[] animals` 로 반환 (`while(true)` 반복으로 누수 확인) |
 | [12-03 (목)](2026-12-03) | 다형성 마무리 → Template | `Animal** animals = new Animal*[3]` (시험에 `shapes` 꼴로 나온다고 예고), `dynamic_cast<Dog*>` 로 Dog 만 골라 `move()`, **[문제] main 을 고치지 않고 `add(2026, 1203)` 이 실행되게** → 함수 템플릿 `template <class T> T add(const T&, const T&)` (Xtring 에도 동작), 2억 개 `qsort` vs `std::sort` 시간 비교 (`chrono`) |
-| [12-08 (화)](2026-12-08) | Template – STL 알고리즘, `array`, `unique_ptr`, 예외 | `sort(num, num + NUM, 일반함수)` + `views::take(1000)`, **[문제] 12345 가 있나? → `find`**, 짝수 개수 `count_if` + 람다, 클래스 템플릿 `SafeArray<T, N>` (범위 밖 `throw` / `catch(...)`), `std::array<Xtring, 10>`, `new Xtring` → `unique_ptr<Xtring>`, `throw` 와 stack unwinding. `13_1251_로컬본_소스.cpp` = 로그 이후 PC 에 남은 최종본 |
+| [12-08 (화)](2026-12-08) | Template – STL 알고리즘, `array`, `unique_ptr`, 예외 | `sort(num, num + NUM, 일반함수)` + `views::take(1000)`, **[문제] 12345 가 있나? → `find`**, 짝수 개수 `count_if` + 람다, 클래스 템플릿 `SafeArray<T, N>` (범위 밖 `throw` / `catch(...)`), `std::array<Xtring, 10>`, `new Xtring` → `unique_ptr<Xtring>`, `throw` 와 stack unwinding, **RAII – 직접 만든 `My_unique_ptr<T>`** (소멸자에서 `delete`), `make_unique<int[]>(100)` / `make_unique<Xtring[]>(100)`. `*_로컬본_소스.cpp` = 로그 저장 뒤 PC 에서 고친 상태 |
 
 ## 시험대비_버그수정
 
